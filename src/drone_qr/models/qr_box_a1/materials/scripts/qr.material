@@ -1,0 +1,15 @@
+material QR/a1
+{
+ technique
+ {
+  pass
+  {
+   lighting off
+   texture_unit
+   {
+    texture qr_box_a1.png
+    filtering none
+   }
+  }
+ }
+}

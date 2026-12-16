@@ -1,0 +1,15 @@
+material Drone/QRTarget
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture qr_target.png
+        filtering none
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+/drone_qr_rl/
+/build/
+/install/
+/log/
+/results/
+/.aws/
+/.codex/
+/.agents/
+/Drone_Simulation_Task_QR_Code.pdf
+__pycache__/
+.pytest_cache/
+*.py[cod]

@@ -1,0 +1,15 @@
+material QR/c3
+{
+ technique
+ {
+  pass
+  {
+   lighting off
+   texture_unit
+   {
+    texture qr_box_c3.png
+    filtering none
+   }
+  }
+ }
+}

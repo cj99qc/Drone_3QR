@@ -1,0 +1,11 @@
+<package format="3">
+<name>drone_hover</name><version>0.2.0</version><description>PID position control and flight experiment tools.</description>
+<maintainer email="lab@example.org">Drone Lab</maintainer><license>MIT</license>
+<buildtool_depend>ament_python</buildtool_depend>
+<exec_depend>rclpy</exec_depend><exec_depend>geometry_msgs</exec_depend><exec_depend>nav_msgs</exec_depend>
+<exec_depend>std_msgs</exec_depend><exec_depend>launch</exec_depend><exec_depend>launch_ros</exec_depend>
+<exec_depend>drone_gazebo</exec_depend><exec_depend>drone_description</exec_depend>
+<exec_depend>python3-tk</exec_depend>
+<exec_depend>ros2bag</exec_depend>
+<test_depend>python3-pytest</test_depend>
+<export><build_type>ament_python</build_type></export></package>

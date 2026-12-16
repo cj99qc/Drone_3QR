@@ -1,0 +1,12 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+    confirm_frames: 5
+search_controller:
+  ros__parameters:
+    max_velocity: 0.5
+    acceleration: 0.9
+    gains: [1.1, 0.0, 0.06]
+    position_tolerance: 0.10
+    mission_timeout: 180.0
+    hover_seconds: 1.0

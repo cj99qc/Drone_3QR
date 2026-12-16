@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="qr_target">
+    <static>true</static>
+    <link name="panel">
+      <collision name="panel_collision">
+        <!-- The panel lies in local XY; thickness belongs along local Z. -->
+        <pose>0 0 -0.015 0 0 0</pose>
+        <geometry><box><size>0.82 0.82 0.02</size></box></geometry>
+      </collision>
+      <visual name="qr_face">
+        <geometry><plane><normal>0 0 1</normal><size>0.8 0.8</size></plane></geometry>
+        <material><script>
+          <uri>model://qr_target/materials/scripts</uri>
+          <uri>model://qr_target/materials/textures</uri>
+          <name>Drone/QRTarget</name>
+        </script></material>
+      </visual>
+      <visual name="backing">
+        <!-- Keep the thin backing behind the textured plane (local -Z). -->
+        <pose>0 0 -0.015 0 0 0</pose>
+        <geometry><box><size>0.82 0.82 0.02</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

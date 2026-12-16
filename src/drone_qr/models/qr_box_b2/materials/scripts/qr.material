@@ -1,0 +1,15 @@
+material QR/b2
+{
+ technique
+ {
+  pass
+  {
+   lighting off
+   texture_unit
+   {
+    texture qr_box_b2.png
+    filtering none
+   }
+  }
+ }
+}

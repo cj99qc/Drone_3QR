@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="x3">
+  <xacro:arg name="mass" default="1.0"/>
+  <xacro:property name="body_mass" value="$(arg mass)"/>
+  <link name="base_link">
+    <inertial><mass value="${body_mass}"/><origin xyz="0 0 0"/><inertia ixx="0.02" ixy="0" ixz="0" iyy="0.02" iyz="0" izz="0.032"/></inertial>
+    <visual><geometry><box size="0.28 0.19 0.12"/></geometry><material name="blue"><color rgba="0.05 0.24 0.55 1"/></material></visual>
+    <collision><geometry><box size="0.28 0.19 0.12"/></geometry></collision>
+  </link>
+  <!-- Arm/rotor links are fixed for visualization. They have no independent dynamics. -->
+  <xacro:macro name="arm" params="i x y yaw">
+    <link name="arm_${i}"><visual><origin xyz="${x/2} ${y/2} 0" rpy="0 0 ${yaw}"/><geometry><box size="0.70 0.04 0.04"/></geometry><material name="dark"><color rgba="0.1 0.1 0.1 1"/></material></visual></link>
+    <joint name="arm_${i}_joint" type="fixed"><parent link="base_link"/><child link="arm_${i}"/></joint>
+    <link name="rotor_${i}"><visual><geometry><cylinder radius="0.14" length="0.018"/></geometry><material name="orange"><color rgba="1 0.25 0.02 1"/></material></visual></link>
+    <joint name="rotor_${i}_joint" type="fixed"><parent link="base_link"/><child link="rotor_${i}"/><origin xyz="${x} ${y} 0.05"/></joint>
+  </xacro:macro>
+  <xacro:arm i="0" x="0.24" y="-0.24" yaw="-0.785398"/>
+  <xacro:arm i="1" x="0.24" y="0.24" yaw="0.785398"/>
+  <xacro:arm i="2" x="-0.24" y="-0.24" yaw="0.785398"/>
+  <xacro:arm i="3" x="-0.24" y="0.24" yaw="-0.785398"/>
+  <!-- Downward camera for QR search; fixed links need no joint_states. -->
+  <link name="camera_link">
+    <visual><geometry><box size="0.06 0.05 0.04"/></geometry><material name="camera_black"><color rgba="0.05 0.05 0.05 1"/></material></visual>
+  </link>
+  <joint name="camera_mount_joint" type="fixed">
+    <parent link="base_link"/><child link="camera_link"/><origin xyz="0 0 -0.08" rpy="0 1.57079632679 0"/>
+  </joint>
+  <!-- ROS optical convention: +z forward, +x right, +y down. -->
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/><child link="camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-${pi/2} 0 -${pi/2}"/>
+  </joint>
+  <gazebo reference="camera_link">
+    <sensor name="down_camera" type="camera">
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <visualize>false</visualize>
+      <camera name="down_camera">
+        <horizontal_fov>1.047</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.1</near><far>50.0</far></clip>
+      </camera>
+      <plugin name="down_camera_ros" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/x3</namespace>
+          <remapping>down_camera/image_raw:=down_camera/image</remapping>
+          <remapping>down_camera/camera_info:=down_camera/camera_info</remapping>
+        </ros>
+        <camera_name>down_camera</camera_name>
+        <frame_name>camera_optical_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <gazebo reference="base_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+  </gazebo>
+  <!-- Gazebo Classic plugin: idealized velocity/attitude practice dynamics. -->
+  <gazebo>
+    <plugin name="practice_velocity" filename="libhover_velocity.so">
+      <ros><namespace>/</namespace></ros>
+    </plugin>
+  </gazebo>
+</robot>
